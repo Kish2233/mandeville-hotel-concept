@@ -145,6 +145,23 @@ img { max-width: 100%; display: block; }
 @media (min-width: 400px) { .brand { font-size: 1.1rem; } }
 @media (min-width: 480px) { .brand { font-size: 1.25rem; } }
 
+/* Real Mandeville logo is dark-on-transparent, made for a light background;
+   a light chip keeps it legible on the dark header/footer without altering
+   the mark itself. */
+.brand-logo {
+  background: var(--paper); display: inline-flex; align-items: center;
+  padding: 0.4rem 0.75rem; border-radius: 6px; line-height: 0;
+}
+.brand-logo img { display: block; height: 26px; width: auto; max-width: 100%; }
+@media (min-width: 400px) { .brand-logo img { height: 30px; } .brand-logo { padding: 0.45rem 0.85rem; } }
+@media (min-width: 480px) { .brand-logo img { height: 34px; } }
+
+.footer-brand-logo {
+  display: inline-flex; align-items: center; background: var(--paper);
+  padding: 0.55rem 1rem; border-radius: 6px; margin-bottom: 0.9em; line-height: 0;
+}
+.footer-brand-logo img { display: block; height: 32px; width: auto; }
+
 .nav-links {
   display: none; list-style: none; margin: 0; padding: 0;
   gap: 2rem; align-items: center;

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offers — The Mandeville Hotel</title>
+<meta name="description" content="Seasonal offers and packages at The Mandeville Hotel, Marylebone. Placeholder demo offers for this concept pitch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%231f3a2e%27/%3E%3Ctext x=%2732%27 y=%2743%27 font-family=%27Georgia,serif%27 font-size=%2734%27 font-style=%27italic%27 fill=%27%23c96a3d%27 text-anchor=%27middle%27%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav-bar" aria-label="Primary">
+    <a href="index.html" class="brand brand-logo"><img src="assets/mandeville-logo.png" alt="The Mandeville Hotel" width="94" height="26"></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="rooms.html">Rooms &amp; Suites</a></li>
+      <li><a href="reform.html">Reform Bar</a></li>
+      <li><a href="neighbourhood.html">Marylebone</a></li>
+      <li><a href="offers.html" aria-current="page">Offers</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="tel:+442079355599" class="btn btn-outline" data-show-desktop>Call</a>
+      <button class="btn btn-primary" data-open-booking>Book Now</button>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-panel" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-panel" id="mobile-panel">
+    <a href="index.html">Home</a>
+    <a href="rooms.html">Rooms &amp; Suites</a>
+    <a href="reform.html">Reform Bar</a>
+    <a href="neighbourhood.html">Marylebone</a>
+    <a href="offers.html" aria-current="page">Offers</a>
+    <a href="tel:+442079355599">+44 (0)20 7935 5599</a>
+  </div>
+  <div class="book-bar">
+    <form aria-label="Check availability" onsubmit="return false">
+      <div class="book-field"><label for="bb-checkin">Check in</label><input type="date" id="bb-checkin" name="checkin"></div>
+      <div class="book-field"><label for="bb-checkout">Check out</label><input type="date" id="bb-checkout" name="checkout" class="checkout-field"></div>
+      <div class="book-field">
+        <label for="bb-guests">Guests</label>
+        <select id="bb-guests" name="guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select>
+      </div>
+      <div class="book-field">
+        <label for="bb-room">Room</label>
+        <select id="bb-room" name="room"><option value="room">Rooms — from £199</option><option value="riviera">Riviera Rooms — from £249</option><option value="suite">Suites — from £349</option></select>
+      </div>
+      <span class="book-estimate" id="book-estimate" aria-live="polite"></span>
+      <button type="button" class="btn btn-dark" data-open-booking>Check availability</button>
+    </form>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero hero-small" style="background-image:url('https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1800&q=80&auto=format&fit=crop');">
+    <div class="wrap hero-inner">
+      <span class="eyebrow" style="color:#f0d9b5">Offers</span>
+      <h1 style="max-width:20ch">A little something off, never the character.</h1>
+      <p class="lede">Seasonal packages and reasons to stay longer — direct-booking perks you won't find on the OTAs. (Placeholder offers for this concept — final terms to follow.)</p>
+    </div>
+  </section>
+
+  <section class="bg-cream" data-reveal>
+    <div class="wrap">
+      <div class="room-cards" style="grid-template-columns:repeat(auto-fit, minmax(320px, 1fr))">
+        <article class="room-card">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1590675560125-0d832b9d719e?w=700&q=80&auto=format&fit=crop" alt="A warm Riviera Room, setting for the Riviera Season offer" width="700" height="525" loading="lazy">
+          </figure>
+          <div class="room-body">
+            <span class="eyebrow">Riviera Season</span>
+            <h3>Two Nights, Riviera Rooms</h3>
+            <p>Book a Riviera Room for two nights or more and breakfast is on us — plus a welcome cordial cocktail waiting downstairs at Reform when you check in.</p>
+            <p class="room-from">£229 <small>/ night, min. 2 nights</small></p>
+            <p style="font-size:0.78rem;color:var(--ink-soft)">Subject to availability. Placeholder offer — terms to be finalised. Not valid with other offers.</p>
+            <button class="btn btn-ghost" data-open-booking data-room="riviera">Book this offer</button>
+          </div>
+        </article>
+
+        <article class="room-card">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=700&q=80&auto=format&fit=crop" alt="A classic Mandeville Room, setting for the Late Checkout offer" width="700" height="525" loading="lazy">
+          </figure>
+          <div class="room-body">
+            <span class="eyebrow">Book Direct</span>
+            <h3>The Late Checkout</h3>
+            <p>Book direct on any Rooms rate and we'll hold your room until 2pm on checkout day, no charge — plus a bottle of house cordial from Reform to take home.</p>
+            <p class="room-from">£199 <small>/ night</small></p>
+            <p style="font-size:0.78rem;color:var(--ink-soft)">Subject to availability. Placeholder offer — terms to be finalised. Direct bookings only.</p>
+            <button class="btn btn-ghost" data-open-booking data-room="room">Book this offer</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-sand" data-reveal>
+    <div class="wrap">
+      <div class="strip">
+        <div class="award"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.5 5.5L20 8.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z" stroke-linejoin="round"/></svg>Condé Nast Johansens</div>
+        <div class="award"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.5 5.5L20 8.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z" stroke-linejoin="round"/></svg>HIP Hotels</div>
+        <div class="award"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.5 5.5L20 8.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z" stroke-linejoin="round"/></svg>Preferred Hotels &amp; Resorts</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream" data-reveal>
+    <div class="wrap" style="text-align:center">
+      <span class="eyebrow">More on the way</span>
+      <h2>Offers change with the seasons.</h2>
+      <p style="max-width:44ch;margin:0 auto 1.75rem">This is a placeholder offers page for the concept pitch — packages, rates and terms will be finalised for the live site.</p>
+      <button class="btn btn-primary" data-open-booking>Check availability</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand-logo"><img src="assets/mandeville-logo.png" alt="The Mandeville Hotel" width="94" height="26"></div>
+      <p style="color:rgba(253,250,244,0.7);font-size:0.9rem;max-width:32ch">Mandeville Place, Marylebone, London W1U 2BE. A boutique 4-star hotel, independently minded since day one.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul><li><a href="rooms.html">Rooms &amp; Suites</a></li><li><a href="reform.html">Reform Bar</a></li><li><a href="neighbourhood.html">Marylebone Village</a></li><li><a href="offers.html">Offers</a></li></ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul><li><a href="tel:+442079355599">+44 (0)20 7935 5599</a></li><li><a href="mailto:info@mandeville.co.uk">info@mandeville.co.uk</a></li><li><a href="mailto:reservations@mandeville.co.uk">reservations@mandeville.co.uk</a></li></ul>
+    </div>
+    <div>
+      <h4>Recognised by</h4>
+      <ul><li>Condé Nast Johansens</li><li>HIP Hotels</li><li>Preferred Hotels &amp; Resorts</li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 The Mandeville Hotel. Concept redesign — pitch sample, not a live booking site.</span>
+    <span>Mandeville Place, Marylebone, London W1U 2BE</span>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="booking-modal-overlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+    <div class="modal-head">
+      <h3 id="booking-modal-title">Check availability</h3>
+      <button class="modal-close" aria-label="Close booking dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-steps" aria-hidden="true"><span class="done"></span><span></span><span></span></div>
+    <div class="modal-body">
+      <div class="modal-step is-active" data-step="0">
+        <div class="form-grid">
+          <div class="form-field"><label for="modal-checkin">Check in</label><input type="date" id="modal-checkin" required></div>
+          <div class="form-field"><label for="modal-checkout">Check out</label><input type="date" id="modal-checkout" class="checkout-field" required></div>
+          <div class="form-field full">
+            <label for="modal-guests">Guests</label>
+            <select id="modal-guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select>
+          </div>
+        </div>
+        <div class="modal-actions"><button type="button" class="btn btn-primary btn-block" data-step-next>Choose a room →</button></div>
+      </div>
+      <div class="modal-step" data-step="1" hidden>
+        <h4 style="margin-bottom:1rem">Choose your room</h4>
+        <div class="room-pick">
+          <label><span><strong>Rooms</strong> — classic Mandeville styling</span><input type="radio" name="roomChoice" value="room" checked><span class="price">from £199</span></label>
+          <label><span><strong>Riviera Rooms</strong> — French Riviera colour &amp; light</span><input type="radio" name="roomChoice" value="riviera"><span class="price">from £249</span></label>
+          <label><span><strong>Suites</strong> — space to spread out</span><input type="radio" name="roomChoice" value="suite"><span class="price">from £349</span></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="btn btn-ghost" data-step-back>← Back</button><button type="button" class="btn btn-primary" data-step-next>Review summary →</button></div>
+      </div>
+      <div class="modal-step" data-step="2" hidden>
+        <div id="booking-precheck">
+          <h4 style="margin-bottom:1rem">Your summary</h4>
+          <div class="summary-list">
+            <div class="summary-row"><span>Dates</span><strong id="summary-dates">—</strong></div>
+            <div class="summary-row"><span>Guests</span><strong id="summary-guests">—</strong></div>
+            <div class="summary-row"><span>Room</span><strong id="summary-room">—</strong></div>
+          </div>
+          <div class="summary-total"><span>Estimated total</span><span id="summary-total">£0</span></div>
+          <form id="booking-confirm-form">
+            <div class="modal-actions"><button type="button" class="btn btn-ghost" data-step-back>← Back</button><button type="submit" class="btn btn-primary">Confirm booking</button></div>
+          </form>
+          <p class="engine-note">This is a concept demo — no live booking engine is connected. A production build would submit this step to the HotelREZ (h-rez.com) reservation API.</p>
+        </div>
+        <div id="booking-confirmed" hidden>
+          <div class="confirm-box">
+            <div class="check-circle" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>Booking confirmed</h3>
+            <p>A confirmation would normally be emailed to you now.</p>
+            <div class="confirm-ref">Reference: <span id="summary-ref">—</span></div>
+            <p style="font-size:0.85rem">See you at reception — ask for a martini recommendation at Reform while you wait for your room.</p>
+            <button type="button" class="btn btn-dark btn-block" id="booking-done">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

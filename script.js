@@ -162,9 +162,14 @@
 
     var state = { checkin: "", checkout: "", guests: "2", room: "room" };
 
-    function openModal(trigger) {
+    function openModal(trigger, forcedRoom) {
       lastFocused = trigger || document.activeElement;
       syncFromBookBar();
+      if (forcedRoom && ROOMS[forcedRoom]) {
+        state.room = forcedRoom;
+        var forcedRadio = modal.querySelector('input[name="roomChoice"][value="' + forcedRoom + '"]');
+        if (forcedRadio) forcedRadio.checked = true;
+      }
       stepIndex = 0;
       renderStep();
       overlay.classList.add("is-open");
@@ -253,8 +258,7 @@
     document.querySelectorAll("[data-open-booking]").forEach(function (btn) {
       btn.addEventListener("click", function (e) {
         e.preventDefault();
-        if (btn.dataset.room && ROOMS[btn.dataset.room]) state.room = btn.dataset.room;
-        openModal(btn);
+        openModal(btn, btn.dataset.room);
       });
     });
 
