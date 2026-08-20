@@ -4,23 +4,23 @@
    ========================================================================== */
 
 :root {
-  /* Calm, clean palette v4: soft warm neutrals as the base, a muted sage
-     (not a saturated dark forest green) as the deep anchor, and a gentler
-     clay terracotta accent — still "French Riviera meets British
-     apothecary," toned down from dramatic to sophisticated. */
-  --cream: #f7f3ec;
+  /* Blush & Burgundy v5: wine-dark anchor, deep rosewood accent (blush
+     itself is too light for AA button-text contrast, so it's used as the
+     pale highlight on dark sections instead — see the inline #f3d6c4
+     swaps), warm rose-cream base. */
+  --cream: #faf4ef;
   --paper: #fffdf9;
-  --sand: #efe6d6;
-  --ink: #33302b;
-  --ink-soft: #6d6255;
-  --bottle: #4b5a4e;
-  --bottle-light: #5f6f62;
-  --terracotta: #9c6440;
-  --terracotta-dark: #83512f;
-  --brass: #756036;
-  --line: rgba(51, 48, 43, 0.1);
-  --line-strong: rgba(51, 48, 43, 0.18);
-  --shadow: 0 20px 50px -28px rgba(51, 48, 43, 0.25);
+  --sand: #efd9d2;
+  --ink: #2b1c1f;
+  --ink-soft: #6b524f;
+  --bottle: #6d2233;
+  --bottle-light: #8a3548;
+  --terracotta: #96534f;
+  --terracotta-dark: #7c433f;
+  --brass: #7a5c30;
+  --line: rgba(43, 28, 31, 0.1);
+  --line-strong: rgba(43, 28, 31, 0.18);
+  --shadow: 0 20px 50px -28px rgba(43, 28, 31, 0.25);
   --radius: 4px;
   --maxw: 1240px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -126,7 +126,7 @@ img { max-width: 100%; display: block; }
    ========================================================================== */
 .site-header {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(75, 90, 78, 0.96);
+  background: rgba(109, 34, 51, 0.96);
   backdrop-filter: blur(10px);
   color: var(--paper);
   border-bottom: 1px solid rgba(255,253,249,0.1);
@@ -252,7 +252,7 @@ img { max-width: 100%; display: block; }
 }
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: 1;
-  background: linear-gradient(180deg, rgba(75,90,78,0.35) 0%, rgba(20,20,16,0.15) 40%, rgba(20,17,14,0.85) 100%);
+  background: linear-gradient(180deg, rgba(109,34,51,0.35) 0%, rgba(20,20,16,0.15) 40%, rgba(20,17,14,0.85) 100%);
 }
 @keyframes heroKenBurns {
   0% { transform: scale(1) translate(0, 0); }
@@ -305,7 +305,7 @@ section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
 .toc-tile:hover img { transform: scale(1.06); }
 .toc-tile::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(75,90,78,0) 40%, rgba(20,17,14,0.88) 100%);
+  background: linear-gradient(180deg, rgba(109,34,51,0) 40%, rgba(20,17,14,0.88) 100%);
 }
 .toc-label { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 1.25rem; z-index: 2; }
 .toc-label .eyebrow { color: var(--sand); }
@@ -569,8 +569,8 @@ table.compare-table {
 }
 .book-estimate strong { font-family: "Fraunces", serif; font-size: 1.05rem; margin-right: 0.3em; }
 @keyframes bookPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(75,90,78,0.35); }
-  50% { box-shadow: 0 0 0 8px rgba(75,90,78,0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(109,34,51,0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(109,34,51,0); }
 }
 .book-bar .btn-dark { animation: bookPulse 2.8s ease-in-out infinite; }
 .book-bar .btn-dark:hover, .book-bar .btn-dark:focus-visible { animation: none; }
