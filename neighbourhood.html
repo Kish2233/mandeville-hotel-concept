@@ -50,6 +50,7 @@
         <label for="bb-room">Room</label>
         <select id="bb-room" name="room"><option value="room">Rooms — from £199</option><option value="riviera">Riviera Rooms — from £249</option><option value="suite">Suites — from £349</option></select>
       </div>
+      <span class="book-estimate" id="book-estimate" aria-live="polite"></span>
       <button type="button" class="btn btn-dark" data-open-booking>Check availability</button>
     </form>
   </div>
@@ -123,13 +124,37 @@
     </div>
   </section>
 
-  <section class="bg-bottle" data-reveal>
+  <section class="bg-sand" data-reveal>
     <div class="wrap">
-      <div class="map-shell">
-        <span class="eyebrow" style="color:#e8b98a">Find us</span>
-        <h3 style="color:#fbf8f2">Mandeville Place, Marylebone, London W1U 2BE</h3>
-        <p style="color:rgba(253,250,244,0.75);max-width:44ch;margin:0 auto 1.5rem">An interactive Marylebone Village map would sit here in a production build — restaurants, shops and galleries plotted from our front door.</p>
-        <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Mandeville+Place+Marylebone+London" target="_blank" rel="noopener">Open in Google Maps</a>
+      <div class="section-head center">
+        <span class="eyebrow">Find your way</span>
+        <h2>The village, mapped</h2>
+        <p>Click a pin to see what's there and how far it is from Mandeville Place.</p>
+      </div>
+      <div class="village-map" role="group" aria-label="Interactive Marylebone Village map">
+        <div class="village-map-canvas">
+          <button class="map-pin" style="--x:50%; --y:56%" data-pin="mandeville" aria-pressed="true" aria-label="The Mandeville Hotel">
+            <span class="map-pin-dot"></span><span class="map-pin-label">The Mandeville</span>
+          </button>
+          <button class="map-pin" style="--x:22%; --y:24%" data-pin="scotts" aria-pressed="false" aria-label="Scott's restaurant">
+            <span class="map-pin-dot"></span><span class="map-pin-label">Scott's</span>
+          </button>
+          <button class="map-pin" style="--x:74%; --y:22%" data-pin="sabor" aria-pressed="false" aria-label="Sabor restaurant">
+            <span class="map-pin-dot"></span><span class="map-pin-label">Sabor</span>
+          </button>
+          <button class="map-pin" style="--x:78%; --y:70%" data-pin="indian-accent" aria-pressed="false" aria-label="Indian Accent restaurant">
+            <span class="map-pin-dot"></span><span class="map-pin-label">Indian Accent</span>
+          </button>
+          <button class="map-pin" style="--x:26%; --y:78%" data-pin="highstreet" aria-pressed="false" aria-label="Marylebone High Street">
+            <span class="map-pin-dot"></span><span class="map-pin-label">High Street</span>
+          </button>
+        </div>
+        <div class="map-detail" id="map-detail" aria-live="polite">
+          <span class="guide-dist">You are here</span>
+          <h3>The Mandeville Hotel</h3>
+          <p>Mandeville Place, Marylebone, W1U 2BE — home base, and where Reform is waiting downstairs.</p>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Mandeville+Place+Marylebone+London" target="_blank" rel="noopener">Get directions</a>
+        </div>
       </div>
     </div>
   </section>

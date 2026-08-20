@@ -50,6 +50,7 @@
         <label for="bb-room">Room</label>
         <select id="bb-room" name="room"><option value="room">Rooms — from £199</option><option value="riviera">Riviera Rooms — from £249</option><option value="suite">Suites — from £349</option></select>
       </div>
+      <span class="book-estimate" id="book-estimate" aria-live="polite"></span>
       <button type="button" class="btn btn-dark" data-open-booking>Check availability</button>
     </form>
   </div>
@@ -76,7 +77,13 @@
 
       <div class="room-cards">
         <article class="room-card" id="room-rooms">
-          <figure><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=700&q=80&auto=format&fit=crop" alt="A classic Mandeville Room with warm textiles" width="700" height="525" loading="lazy"></figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=700&q=80&auto=format&fit=crop" alt="A classic Mandeville Room with warm textiles" width="700" height="525" loading="lazy">
+            <button class="gallery-trigger" data-open-gallery data-room="room" aria-label="View photo gallery for Rooms">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Gallery
+            </button>
+          </figure>
           <div class="room-body">
             <span class="eyebrow">Classic</span>
             <h3>Rooms</h3>
@@ -92,7 +99,13 @@
         </article>
 
         <article class="room-card" id="room-riviera">
-          <figure><img src="https://images.unsplash.com/photo-1590675560125-0d832b9d719e?w=700&q=80&auto=format&fit=crop" alt="A Riviera Room with French Riviera colour palette" width="700" height="525" loading="lazy"></figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1590675560125-0d832b9d719e?w=700&q=80&auto=format&fit=crop" alt="A Riviera Room with French Riviera colour palette" width="700" height="525" loading="lazy">
+            <button class="gallery-trigger" data-open-gallery data-room="riviera" aria-label="View photo gallery for Riviera Rooms">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Gallery
+            </button>
+          </figure>
           <div class="room-body">
             <span class="eyebrow">French Riviera-inspired</span>
             <h3>Riviera Rooms</h3>
@@ -108,7 +121,13 @@
         </article>
 
         <article class="room-card" id="room-suites">
-          <figure><img src="https://images.unsplash.com/photo-1631049552057-403cdb8f0658?w=700&q=80&auto=format&fit=crop" alt="A spacious Mandeville suite sitting area" width="700" height="525" loading="lazy"></figure>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1631049552057-403cdb8f0658?w=700&q=80&auto=format&fit=crop" alt="A spacious Mandeville suite sitting area" width="700" height="525" loading="lazy">
+            <button class="gallery-trigger" data-open-gallery data-room="suite" aria-label="View photo gallery for Suites">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Gallery
+            </button>
+          </figure>
           <div class="room-body">
             <span class="eyebrow">Space to spread out</span>
             <h3>Suites</h3>
@@ -277,6 +296,22 @@
       </div>
     </div>
   </div>
+</div>
+
+<div class="lightbox-overlay" id="gallery-lightbox-overlay" aria-hidden="true">
+  <button class="lightbox-close" aria-label="Close gallery">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+  </button>
+  <button class="lightbox-prev" aria-label="Previous photo">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <figure class="lightbox-figure">
+    <img class="lightbox-img" src="" alt="">
+    <figcaption class="lightbox-caption"></figcaption>
+  </figure>
+  <button class="lightbox-next" aria-label="Next photo">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
 </div>
 
 <script src="script.js"></script>

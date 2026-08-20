@@ -53,9 +53,9 @@ h1, h2, h3, h4 {
   color: var(--bottle);
 }
 
-h1 { font-size: clamp(2.6rem, 6vw, 5rem); font-weight: 400; }
-h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
-h3 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); }
+h1 { font-size: clamp(2.9rem, 7.5vw, 6.4rem); font-weight: 400; letter-spacing: -0.02em; }
+h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); }
+h3 { font-size: clamp(1.35rem, 2.5vw, 1.8rem); }
 
 p { margin: 0 0 1em; color: var(--ink-soft); }
 a { color: inherit; }
@@ -217,19 +217,36 @@ img { max-width: 100%; display: block; }
    ========================================================================== */
 .hero {
   position: relative; color: var(--paper);
-  min-height: 78vh; display: flex; align-items: flex-end;
-  background-size: cover; background-position: center;
+  min-height: 82vh; display: flex; align-items: flex-end;
   overflow: hidden;
 }
+/* Ken Burns layer: inherits the section's own inline background-image so no
+   markup change is needed per page. Overscanned via inset:-4% so the slow
+   scale/pan never reveals an edge. */
 .hero::before {
-  content: ""; position: absolute; inset: 0;
+  content: ""; position: absolute; inset: -4%; z-index: 0;
+  background-image: inherit; background-size: cover; background-position: center;
+  animation: heroKenBurns 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 1;
   background: linear-gradient(180deg, rgba(31,58,46,0.35) 0%, rgba(20,20,16,0.15) 40%, rgba(20,17,14,0.85) 100%);
 }
-.hero-inner { position: relative; z-index: 2; padding: 4rem 0 3.5rem; width: 100%; }
-.hero h1 { color: var(--paper); max-width: 16ch; }
-.hero .lede { color: rgba(253,250,244,0.92); font-size: 1.15rem; max-width: 46ch; }
-.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
-.hero-small { min-height: 46vh; }
+@keyframes heroKenBurns {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.14) translate(-1.6%, -1.1%); }
+}
+@media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } }
+
+.hero-inner {
+  position: relative; z-index: 2; padding: 4rem 0 3.5rem; width: 100%;
+  transform: translateY(var(--parallax, 0px));
+}
+.hero h1 { color: var(--paper); max-width: 17ch; text-shadow: 0 2px 30px rgba(0,0,0,0.25); }
+.hero .lede { color: rgba(253,250,244,0.92); font-size: 1.2rem; max-width: 46ch; }
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.75rem; }
+.hero-small { min-height: 50vh; }
 
 /* ==========================================================================
    Sections & shared blocks
@@ -497,3 +514,123 @@ table.compare-table {
 
 .modal-actions { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.75rem; }
 .modal-actions .btn { flex: 1; }
+
+/* ==========================================================================
+   v2 — bolder restyle: stat counters, room gallery lightbox, village map,
+   livelier booking bar, hover polish
+   ========================================================================== */
+
+/* ---------- animated stat counters ---------- */
+.stats-grid {
+  display: grid; gap: 2.25rem 1.5rem; text-align: center;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+.stat-num {
+  display: block; font-family: "Fraunces", serif; font-weight: 400;
+  font-size: clamp(2.4rem, 5.5vw, 3.6rem); color: var(--paper); line-height: 1;
+}
+.stat-label {
+  display: block; margin-top: 0.6rem; font-size: 0.78rem; letter-spacing: 0.06em;
+  text-transform: uppercase; color: rgba(253,250,244,0.72);
+}
+
+/* ---------- hover polish ---------- */
+.review-card, .event-card, .guide-card { transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease); }
+.review-card:hover, .event-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.guide-card:hover { transform: translateY(-4px); }
+.award { transition: transform 0.25s var(--ease); }
+.award:hover { transform: translateY(-2px); }
+
+/* ---------- livelier sticky booking bar ---------- */
+.book-estimate {
+  font-size: 0.82rem; font-weight: 600; color: var(--paper); white-space: nowrap;
+  align-self: center; opacity: 0.95;
+}
+.book-estimate strong { font-family: "Fraunces", serif; font-size: 1.05rem; margin-right: 0.3em; }
+@keyframes bookPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(31,58,46,0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(31,58,46,0); }
+}
+.book-bar .btn-dark { animation: bookPulse 2.8s ease-in-out infinite; }
+.book-bar .btn-dark:hover, .book-bar .btn-dark:focus-visible { animation: none; }
+@media (prefers-reduced-motion: reduce) { .book-bar .btn-dark { animation: none; } }
+
+/* ---------- room gallery trigger + lightbox ---------- */
+.room-card figure { position: relative; }
+.gallery-trigger {
+  position: absolute; right: 0.75rem; bottom: 0.75rem; z-index: 2;
+  display: inline-flex; align-items: center; gap: 0.4em;
+  background: rgba(20,17,14,0.72); color: var(--paper); border: none;
+  padding: 0.5em 0.9em; border-radius: 999px; font-family: "Inter", sans-serif;
+  font-size: 0.78rem; font-weight: 600; cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.gallery-trigger:hover, .gallery-trigger:focus-visible { background: var(--terracotta); transform: translateY(-2px); }
+.gallery-trigger svg { width: 15px; height: 15px; }
+
+.lightbox-overlay {
+  position: fixed; inset: 0; background: rgba(15,13,11,0.92); z-index: 400;
+  display: flex; align-items: center; justify-content: center; padding: 1.25rem;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s var(--ease);
+}
+.lightbox-overlay.is-open { opacity: 1; pointer-events: auto; }
+.lightbox-figure { max-width: min(90vw, 900px); width: 100%; text-align: center; }
+.lightbox-img {
+  width: 100%; max-height: 72vh; object-fit: contain; border-radius: var(--radius);
+  box-shadow: 0 30px 90px -20px rgba(0,0,0,0.6);
+}
+.lightbox-caption { color: rgba(253,250,244,0.8); font-size: 0.85rem; margin-top: 1rem; }
+.lightbox-close, .lightbox-prev, .lightbox-next {
+  position: absolute; background: rgba(253,250,244,0.12); border: 1px solid rgba(253,250,244,0.3);
+  color: var(--paper); border-radius: 50%; width: 46px; height: 46px;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: background 0.2s var(--ease);
+}
+.lightbox-close:hover, .lightbox-prev:hover, .lightbox-next:hover { background: rgba(253,250,244,0.25); }
+.lightbox-close { top: 1.25rem; right: 1.25rem; }
+.lightbox-prev { left: 1.25rem; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 1.25rem; top: 50%; transform: translateY(-50%); }
+@media (max-width: 640px) {
+  .lightbox-prev { left: 0.5rem; } .lightbox-next { right: 0.5rem; }
+  .lightbox-close { top: 0.5rem; right: 0.5rem; }
+}
+
+/* ---------- interactive village map ---------- */
+.village-map { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .village-map { grid-template-columns: 1.3fr 1fr; align-items: stretch; } }
+.village-map-canvas {
+  position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius);
+  border: 1px solid var(--line-strong); overflow: hidden;
+  background: linear-gradient(135deg, var(--sand) 0%, #e3d4b1 100%);
+}
+.village-map-canvas::before {
+  content: ""; position: absolute; inset: 0; opacity: 0.6;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 37px, rgba(36,31,26,0.08) 38px),
+    repeating-linear-gradient(90deg, transparent, transparent 37px, rgba(36,31,26,0.08) 38px);
+}
+.map-pin {
+  position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%);
+  width: 36px; height: 36px; border-radius: 50%; padding: 0;
+  background: var(--terracotta); border: 3px solid var(--paper); box-shadow: var(--shadow);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: transform 0.2s var(--ease), background 0.2s var(--ease);
+}
+.map-pin:hover, .map-pin:focus-visible { transform: translate(-50%, -50%) scale(1.18); }
+.map-pin[aria-pressed="true"] { background: var(--bottle); }
+.map-pin-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--paper); }
+.map-pin-label {
+  position: absolute; top: 120%; left: 50%; transform: translateX(-50%);
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.03em; color: var(--ink);
+  background: var(--paper); padding: 0.15em 0.5em; border-radius: 999px;
+  white-space: nowrap; box-shadow: var(--shadow); opacity: 0; pointer-events: none;
+  transition: opacity 0.2s var(--ease);
+}
+.map-pin:hover .map-pin-label, .map-pin:focus-visible .map-pin-label { opacity: 1; }
+
+.map-detail {
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1.75rem; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 0.75rem;
+}
+.map-detail .btn { align-self: flex-start; margin-top: 0.5rem; }

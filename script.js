@@ -10,12 +10,74 @@
     suite: { name: "Suites", price: 349 }
   };
 
+  var ROOM_GALLERIES = {
+    room: [
+      { src: "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1400&q=80&auto=format&fit=crop", alt: "A classic Mandeville Room with warm textiles" },
+      { src: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=1400&q=80&auto=format&fit=crop", alt: "Detail of a Mandeville Room nightstand" }
+    ],
+    riviera: [
+      { src: "https://images.unsplash.com/photo-1590675560125-0d832b9d719e?w=1400&q=80&auto=format&fit=crop", alt: "A Riviera Room with warm French Riviera tones" },
+      { src: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1400&q=80&auto=format&fit=crop", alt: "A Riviera Room with city view" }
+    ],
+    suite: [
+      { src: "https://images.unsplash.com/photo-1631049552057-403cdb8f0658?w=1400&q=80&auto=format&fit=crop", alt: "A Mandeville Suite with separate sitting area" },
+      { src: "https://images.unsplash.com/photo-1629140727571-9b5c6f6267b4?w=1400&q=80&auto=format&fit=crop", alt: "A spacious, elegant Mandeville Suite" }
+    ]
+  };
+
+  var MAP_PINS = {
+    mandeville: {
+      label: "The Mandeville",
+      dist: "You are here",
+      title: "The Mandeville Hotel",
+      desc: "Mandeville Place, Marylebone, W1U 2BE — home base, and where Reform is waiting downstairs.",
+      link: "https://www.google.com/maps/search/?api=1&query=Mandeville+Place+Marylebone+London"
+    },
+    scotts: {
+      label: "Scott's",
+      dist: "6 min walk",
+      title: "Scott's",
+      desc: "The seafood institution regulars have been dressing up for since 1851 — still the classic Mayfair table.",
+      link: null
+    },
+    sabor: {
+      label: "Sabor",
+      dist: "10 min walk",
+      title: "Sabor",
+      desc: "Regional Spanish cooking with a counter worth queuing for — go for the rice, stay for the sherry list.",
+      link: null
+    },
+    "indian-accent": {
+      label: "Indian Accent",
+      dist: "9 min walk",
+      title: "Indian Accent",
+      desc: "Modern Indian cooking that rewrites the rulebook — one of the more interesting tasting menus in the city.",
+      link: null
+    },
+    highstreet: {
+      label: "High Street",
+      dist: "3 min walk",
+      title: "Marylebone High Street",
+      desc: "Independent boutiques, galleries and Daunt Books, all within a short, genuinely pleasant stroll.",
+      link: null
+    }
+  };
+
+  function prefersReducedMotion() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initNavToggle();
     initReveal();
     initRoomTabs();
     initBookingModal();
     setMinDates();
+    initHeroParallax();
+    initStatCounters();
+    initRoomGalleries();
+    initVillageMap();
+    initBookEstimate();
   });
 
   // ---------- mobile nav ----------
@@ -250,5 +312,155 @@
 
     var doneBtn = document.getElementById("booking-done");
     if (doneBtn) doneBtn.addEventListener("click", closeModal);
+  }
+
+  // ---------- hero parallax (text layer only; background Ken Burns is pure CSS) ----------
+  function initHeroParallax() {
+    var inner = document.querySelector(".hero-inner");
+    if (!inner || prefersReducedMotion()) return;
+    var ticking = false;
+    function update() {
+      var y = Math.min(window.scrollY, 700) * 0.12;
+      inner.style.setProperty("--parallax", y.toFixed(1) + "px");
+      ticking = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+  }
+
+  // ---------- animated stat counters ----------
+  function initStatCounters() {
+    var nums = document.querySelectorAll(".stat-num[data-count-to]");
+    if (!nums.length) return;
+    function animate(el) {
+      var target = parseInt(el.getAttribute("data-count-to"), 10) || 0;
+      var prefix = el.getAttribute("data-prefix") || "";
+      var suffix = el.getAttribute("data-suffix") || "";
+      if (prefersReducedMotion()) { el.textContent = prefix + target + suffix; return; }
+      var start = null;
+      var duration = 1200;
+      function step(ts) {
+        if (!start) start = ts;
+        var progress = Math.min((ts - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = prefix + Math.round(eased * target) + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    if (!("IntersectionObserver" in window)) {
+      nums.forEach(animate);
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { animate(entry.target); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.6 });
+    nums.forEach(function (el) { io.observe(el); });
+  }
+
+  // ---------- room gallery lightbox ----------
+  function initRoomGalleries() {
+    var overlay = document.getElementById("gallery-lightbox-overlay");
+    if (!overlay) return;
+    var imgEl = overlay.querySelector(".lightbox-img");
+    var captionEl = overlay.querySelector(".lightbox-caption");
+    var closeBtn = overlay.querySelector(".lightbox-close");
+    var prevBtn = overlay.querySelector(".lightbox-prev");
+    var nextBtn = overlay.querySelector(".lightbox-next");
+    var state = { images: [], index: 0, trigger: null };
+
+    function render() {
+      var item = state.images[state.index];
+      imgEl.src = item.src;
+      imgEl.alt = item.alt;
+      captionEl.textContent = (state.index + 1) + " / " + state.images.length + " — " + item.alt;
+    }
+    function open(images, trigger) {
+      state = { images: images, index: 0, trigger: trigger };
+      render();
+      overlay.classList.add("is-open");
+      overlay.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      closeBtn.focus();
+    }
+    function close() {
+      overlay.classList.remove("is-open");
+      overlay.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (state.trigger) state.trigger.focus();
+    }
+    function next() { state.index = (state.index + 1) % state.images.length; render(); }
+    function prev() { state.index = (state.index - 1 + state.images.length) % state.images.length; render(); }
+
+    document.querySelectorAll("[data-open-gallery]").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        var images = ROOM_GALLERIES[btn.dataset.room];
+        if (images) open(images, btn);
+      });
+    });
+    closeBtn.addEventListener("click", close);
+    nextBtn.addEventListener("click", next);
+    prevBtn.addEventListener("click", prev);
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (!overlay.classList.contains("is-open")) return;
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowRight") next();
+      if (e.key === "ArrowLeft") prev();
+    });
+  }
+
+  // ---------- interactive village map ----------
+  function initVillageMap() {
+    var pins = document.querySelectorAll(".map-pin");
+    var detail = document.getElementById("map-detail");
+    if (!pins.length || !detail) return;
+
+    function renderPin(key) {
+      var data = MAP_PINS[key];
+      if (!data) return;
+      var linkHtml = data.link
+        ? '<a class="btn btn-ghost" href="' + data.link + '" target="_blank" rel="noopener">Get directions</a>'
+        : "";
+      detail.innerHTML =
+        '<span class="guide-dist">' + data.dist + '</span>' +
+        "<h3>" + data.title + "</h3>" +
+        "<p>" + data.desc + "</p>" +
+        linkHtml;
+    }
+    pins.forEach(function (pin) {
+      pin.addEventListener("click", function () {
+        pins.forEach(function (p) { p.setAttribute("aria-pressed", "false"); });
+        pin.setAttribute("aria-pressed", "true");
+        renderPin(pin.dataset.pin);
+      });
+    });
+  }
+
+  // ---------- livelier sticky booking bar: live price estimate ----------
+  function initBookEstimate() {
+    var bar = document.querySelector(".book-bar");
+    var estimateEl = document.getElementById("book-estimate");
+    if (!bar || !estimateEl) return;
+    var ci = bar.querySelector('input[name="checkin"]');
+    var co = bar.querySelector('input[name="checkout"]');
+    var roomSel = bar.querySelector('select[name="room"]');
+
+    function update() {
+      var room = ROOMS[roomSel.value] || ROOMS.room;
+      var n = 1;
+      if (ci.value && co.value) {
+        var diff = Math.round((new Date(co.value) - new Date(ci.value)) / 86400000);
+        n = diff > 0 ? diff : 1;
+      }
+      var total = room.price * n;
+      estimateEl.innerHTML = "<strong>£" + total.toLocaleString("en-GB") + "</strong>" + " est. total";
+    }
+    [ci, co, roomSel].forEach(function (el) { if (el) el.addEventListener("change", update); });
+    update();
   }
 })();
