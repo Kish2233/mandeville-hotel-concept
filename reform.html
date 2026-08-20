@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reform Bar — The Mandeville Hotel</title>
+<meta name="description" content="Reform: the apothecary-inspired cocktail bar at The Mandeville Hotel, Marylebone. House-made infusions, The Forgotten List, live vinyl nights.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav-bar" aria-label="Primary">
+    <a href="index.html" class="brand">The <strong>Mandeville</strong></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="rooms.html">Rooms &amp; Suites</a></li>
+      <li><a href="reform.html" aria-current="page">Reform Bar</a></li>
+      <li><a href="neighbourhood.html">Marylebone</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="tel:+442079355599" class="btn btn-outline" data-show-desktop>Call</a>
+      <button class="btn btn-primary" data-open-booking>Book Now</button>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-panel" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-panel" id="mobile-panel">
+    <a href="index.html">Home</a>
+    <a href="rooms.html">Rooms &amp; Suites</a>
+    <a href="reform.html" aria-current="page">Reform Bar</a>
+    <a href="neighbourhood.html">Marylebone</a>
+    <a href="tel:+442079355599">+44 (0)20 7935 5599</a>
+  </div>
+  <div class="book-bar">
+    <form aria-label="Check availability" onsubmit="return false">
+      <div class="book-field"><label for="bb-checkin">Check in</label><input type="date" id="bb-checkin" name="checkin"></div>
+      <div class="book-field"><label for="bb-checkout">Check out</label><input type="date" id="bb-checkout" name="checkout" class="checkout-field"></div>
+      <div class="book-field">
+        <label for="bb-guests">Guests</label>
+        <select id="bb-guests" name="guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select>
+      </div>
+      <div class="book-field">
+        <label for="bb-room">Room</label>
+        <select id="bb-room" name="room"><option value="room">Rooms — from £199</option><option value="riviera">Riviera Rooms — from £249</option><option value="suite">Suites — from £349</option></select>
+      </div>
+      <button type="button" class="btn btn-dark" data-open-booking>Check availability</button>
+    </form>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero hero-small" style="background-image:url('https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=1800&q=80&auto=format&fit=crop');">
+    <div class="wrap hero-inner">
+      <span class="eyebrow" style="color:#f0d9b5">Reform Bar</span>
+      <h1 style="max-width:20ch">A British apothecary, poured by the glass.</h1>
+      <p class="lede">Zinc-topped, softly lit, and unapologetically particular about its cordials. Reform is where Marylebone comes to be argued into trying something new.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#forgotten-list">See The Forgotten List</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream" data-reveal>
+    <div class="wrap">
+      <div class="feature-split">
+        <img src="https://images.unsplash.com/photo-1592229505726-ca121723b8ef?w=900&q=80&auto=format&fit=crop" alt="Close-up of the zinc-topped bar at Reform with bottled infusions" width="900" height="1125" loading="lazy">
+        <div>
+          <span class="eyebrow">The room</span>
+          <h2>Built like an apothecary. Behaves like a local.</h2>
+          <p>Reform takes its cue from the chemist's shop next door as much as any classic cocktail bar — amber bottles, brass fittings, and a back-bar lined with infusions and cordials made in-house. It's a serious drinks list with absolutely no attitude attached.</p>
+          <p>Come for a nightcap, stay for the argument about whether the gimlet or the martini is the better order. (It's the martini. Ask Marie Claire.)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-bottle" data-reveal>
+    <div class="wrap" style="text-align:center">
+      <blockquote class="press-quote" style="margin:0 auto; color:#fbf8f2; border-color:#e8b98a; text-align:left; display:inline-block;">
+        "One of London's best spots for a dirty martini."
+        <cite style="color:rgba(253,250,244,0.65)">— Marie Claire</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="bg-paper" id="forgotten-list" data-reveal>
+    <div class="wrap">
+      <div class="feature-split reverse">
+        <div class="bg-bottle" style="padding:2.5rem;border-radius:var(--radius);box-shadow:var(--shadow)">
+          <span class="eyebrow" style="color:#e8b98a">Signature list</span>
+          <h2 style="color:#fbf8f2">The Forgotten List</h2>
+          <ul class="menu-list">
+            <li class="menu-item"><div><h4>Apothecary Sour</h4><p>House bourbon infusion, quince cordial, lemon, egg white</p></div><span class="menu-price">£15</span></li>
+            <li class="menu-item"><div><h4>Riviera Fizz</h4><p>Gin, blood orange, elderflower, soda, a note of thyme</p></div><span class="menu-price">£14</span></li>
+            <li class="menu-item"><div><h4>The Dispensary Martini</h4><p>Reform's dirty martini — house-brined olives, ice-cold vermouth</p></div><span class="menu-price">£16</span></li>
+            <li class="menu-item" style="border-bottom:none"><div><h4>Zinc &amp; Smoke</h4><p>Smoked mezcal, fig cordial, chocolate bitters</p></div><span class="menu-price">£15</span></li>
+          </ul>
+        </div>
+        <div>
+          <span class="eyebrow">Made in-house</span>
+          <h2>Cordials, infusions, and a fair amount of patience.</h2>
+          <p>Every bottle on the back bar was steeped, strained or reduced somewhere within a few feet of where you're sitting. The list changes with the seasons, but the standard doesn't — balanced, a little strange, always something to talk about.</p>
+          <p>Ask your server which infusion is newest. It's usually the best-kept secret on the list.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-sand" data-reveal>
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">Beyond the glass</span>
+        <h2>Live vinyl nights &amp; cocktail masterclasses</h2>
+        <p>Reform doubles as Marylebone's smallest listening bar most Thursdays, and teaches its house recipes the rest of the month.</p>
+      </div>
+      <div class="event-grid">
+        <div class="event-card">
+          <span class="eyebrow">Thursdays, 8pm</span>
+          <h3>Live Vinyl Nights</h3>
+          <p>A rotating cast of local selectors on the decks, low lighting, and a short late list built for lingering.</p>
+        </div>
+        <div class="event-card">
+          <span class="eyebrow">First Saturday, monthly</span>
+          <h3>Cocktail Masterclasses</h3>
+          <p>Learn the Dispensary Martini and two more from The Forgotten List, taught by the Reform bar team.</p>
+        </div>
+        <div class="event-card">
+          <span class="eyebrow">Open daily, from 5pm</span>
+          <h3>Walk-ins Welcome</h3>
+          <p>You don't need to be a hotel guest — Reform is as much a Marylebone local as it is a hotel bar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-cream" data-reveal>
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">Heard at the bar</span>
+        <h2>What guests are saying</h2>
+      </div>
+      <div class="review-grid">
+        <article class="review-card">
+          <div class="review-stars" aria-hidden="true">★★★★★</div>
+          <p>"Best martini I've had in London, and I've been looking. Worth booking the hotel just to have Reform downstairs."</p>
+          <div class="review-who"><span class="review-avatar" aria-hidden="true">RK</span><span>Ravi K. — Marylebone local</span></div>
+        </article>
+        <article class="review-card">
+          <div class="review-stars" aria-hidden="true">★★★★★</div>
+          <p>"The vinyl night was the best surprise of our trip. Didn't expect a hotel bar to have this much personality."</p>
+          <div class="review-who"><span class="review-avatar" aria-hidden="true">EP</span><span>Eva P. — Suite guest</span></div>
+        </article>
+        <article class="review-card">
+          <div class="review-stars" aria-hidden="true">★★★★★</div>
+          <p>"Took the masterclass and still think about the Zinc &amp; Smoke. The staff genuinely know their stuff."</p>
+          <div class="review-who"><span class="review-avatar" aria-hidden="true">TN</span><span>Tom N. — Riviera Room guest</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-paper section-tight" data-reveal>
+    <div class="wrap">
+      <div class="gallery-strip">
+        <a href="reform.html"><img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=600&q=80&auto=format&fit=crop" alt="A signature cocktail from The Forgotten List" width="600" height="500" loading="lazy"></a>
+        <a href="reform.html"><img src="https://images.unsplash.com/photo-1517840901100-8179e982acb7?w=500&q=80&auto=format&fit=crop" alt="Bar detail with garnish and glassware" width="500" height="500" loading="lazy"></a>
+        <a href="reform.html"><img src="https://images.unsplash.com/photo-1560347876-aeef00ee58a1?w=500&q=80&auto=format&fit=crop" alt="Reform bar seating at low light" width="500" height="500" loading="lazy"></a>
+        <a href="reform.html"><img src="https://images.unsplash.com/photo-1595576508898-0ad5c879a061?w=600&q=80&auto=format&fit=crop" alt="Zinc-topped bar with rows of infusions" width="600" height="500" loading="lazy"></a>
+        <a href="reform.html"><img src="https://images.unsplash.com/photo-1592229505726-ca121723b8ef?w=500&q=80&auto=format&fit=crop" alt="Close detail of the Reform bar top" width="500" height="500" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-bottle" data-reveal>
+    <div class="wrap" style="text-align:center">
+      <span class="eyebrow" style="color:#e8b98a">Stay for the nightcap</span>
+      <h2>Book a room, walk straight down to Reform.</h2>
+      <button class="btn btn-primary" data-open-booking>Check availability</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand">The Mandeville</div>
+      <p style="color:rgba(253,250,244,0.7);font-size:0.9rem;max-width:32ch">Mandeville Place, Marylebone, London W1U 2BE. A boutique 4-star hotel, independently minded since day one.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul><li><a href="rooms.html">Rooms &amp; Suites</a></li><li><a href="reform.html">Reform Bar</a></li><li><a href="neighbourhood.html">Marylebone Village</a></li></ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul><li><a href="tel:+442079355599">+44 (0)20 7935 5599</a></li><li><a href="mailto:info@mandeville.co.uk">info@mandeville.co.uk</a></li><li><a href="mailto:reservations@mandeville.co.uk">reservations@mandeville.co.uk</a></li></ul>
+    </div>
+    <div>
+      <h4>Recognised by</h4>
+      <ul><li>Condé Nast Johansens</li><li>HIP Hotels</li><li>Preferred Hotels &amp; Resorts</li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 The Mandeville Hotel. Concept redesign — pitch sample, not a live booking site.</span>
+    <span>Mandeville Place, Marylebone, London W1U 2BE</span>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="booking-modal-overlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+    <div class="modal-head">
+      <h3 id="booking-modal-title">Check availability</h3>
+      <button class="modal-close" aria-label="Close booking dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-steps" aria-hidden="true"><span class="done"></span><span></span><span></span></div>
+    <div class="modal-body">
+      <div class="modal-step is-active" data-step="0">
+        <div class="form-grid">
+          <div class="form-field"><label for="modal-checkin">Check in</label><input type="date" id="modal-checkin" required></div>
+          <div class="form-field"><label for="modal-checkout">Check out</label><input type="date" id="modal-checkout" class="checkout-field" required></div>
+          <div class="form-field full">
+            <label for="modal-guests">Guests</label>
+            <select id="modal-guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option></select>
+          </div>
+        </div>
+        <div class="modal-actions"><button type="button" class="btn btn-primary btn-block" data-step-next>Choose a room →</button></div>
+      </div>
+      <div class="modal-step" data-step="1" hidden>
+        <h4 style="margin-bottom:1rem">Choose your room</h4>
+        <div class="room-pick">
+          <label><span><strong>Rooms</strong> — classic Mandeville styling</span><input type="radio" name="roomChoice" value="room" checked><span class="price">from £199</span></label>
+          <label><span><strong>Riviera Rooms</strong> — French Riviera colour &amp; light</span><input type="radio" name="roomChoice" value="riviera"><span class="price">from £249</span></label>
+          <label><span><strong>Suites</strong> — space to spread out</span><input type="radio" name="roomChoice" value="suite"><span class="price">from £349</span></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="btn btn-ghost" data-step-back>← Back</button><button type="button" class="btn btn-primary" data-step-next>Review summary →</button></div>
+      </div>
+      <div class="modal-step" data-step="2" hidden>
+        <div id="booking-precheck">
+          <h4 style="margin-bottom:1rem">Your summary</h4>
+          <div class="summary-list">
+            <div class="summary-row"><span>Dates</span><strong id="summary-dates">—</strong></div>
+            <div class="summary-row"><span>Guests</span><strong id="summary-guests">—</strong></div>
+            <div class="summary-row"><span>Room</span><strong id="summary-room">—</strong></div>
+          </div>
+          <div class="summary-total"><span>Estimated total</span><span id="summary-total">£0</span></div>
+          <form id="booking-confirm-form">
+            <div class="modal-actions"><button type="button" class="btn btn-ghost" data-step-back>← Back</button><button type="submit" class="btn btn-primary">Confirm booking</button></div>
+          </form>
+          <p class="engine-note">This is a concept demo — no live booking engine is connected. A production build would submit this step to the HotelREZ (h-rez.com) reservation API.</p>
+        </div>
+        <div id="booking-confirmed" hidden>
+          <div class="confirm-box">
+            <div class="check-circle" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>Booking confirmed</h3>
+            <p>A confirmation would normally be emailed to you now.</p>
+            <div class="confirm-ref">Reference: <span id="summary-ref">—</span></div>
+            <p style="font-size:0.85rem">See you at reception — ask for a martini recommendation at Reform while you wait for your room.</p>
+            <button type="button" class="btn btn-dark btn-block" id="booking-done">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
